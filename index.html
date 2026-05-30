@@ -14,10 +14,11 @@
   .logo span { color: var(--coin-gold); }
   .currency { display: flex; gap: 12px; }
   .currency-item { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; }
-  .coin-icon { width: 18px; height: 18px; border-radius: 50%; background: var(--coin-gold); border-radius: 50%; display:flex; align-items:center; justify-content:center; font-size:10px; }
+  .coin-icon { width: 18px; height: 18px; border-radius: 50%; background: var(--coin-gold); display:flex; align-items:center; justify-content:center; font-size:10px; }
   .gem-icon { width: 16px; height: 16px; background: var(--gem-blue); clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%); }
+  .boost-bar { background: rgba(100,216,255,0.15); border-bottom: 1px solid rgba(100,216,255,0.3); padding: 4px 16px; font-size: 11px; color: #64d8ff; font-weight: 700; display: none; text-align: center; }
+  .boost-bar.active { display: block; }
 
-  /* ── Tank ── */
   .tank-container { position: relative; height: 420px; background: linear-gradient(180deg,#0d47a1 0%,#0d3b6e 60%,#0a2a4a 100%); overflow: hidden; border-bottom: 4px solid var(--sand-dark); }
   .tank-surface { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: rgba(100,216,255,0.35); }
   .bubbles { position: absolute; inset: 0; pointer-events: none; }
@@ -29,36 +30,24 @@
   @keyframes sway { 0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(4deg)} }
   .seaweed { position:absolute; bottom:34px; width:12px; background:#2e7d32; border-radius:6px 6px 0 0; animation:sway 2.5s ease-in-out infinite; transform-origin:bottom center; }
   .rock { position:absolute; bottom:34px; }
+  .tank-decor { position:absolute; bottom:38px; font-size:32px; animation: pop-in 0.4s ease-out; }
 
-  /* ── Fish swimming ──
-     Emoji fish naturally face LEFT (←).
-     LTR lane (moves left→right): fish must face RIGHT → flip with scaleX(-1) on the emoji
-     RTL lane (moves right→left): fish naturally face left already → no flip needed
-  */
   .tank-fish { position: absolute; left: 0; width: 100%; }
-
-  @keyframes swim-ltr {
-    0%   { transform: translateX(-100px); }
-    100% { transform: translateX(800px);  }
-  }
-  @keyframes swim-rtl {
-    0%   { transform: translateX(800px);  }
-    100% { transform: translateX(-100px); }
-  }
-  @keyframes bob    { 0%,100%{margin-top:0}   50%{margin-top:-12px} }
-  @keyframes wiggle { 0%,100%{rotate:0deg}    25%{rotate:-4deg}     75%{rotate:4deg} }
-
+  @keyframes swim-ltr { 0%{transform:translateX(-100px)} 100%{transform:translateX(800px)} }
+  @keyframes swim-rtl { 0%{transform:translateX(800px)}  100%{transform:translateX(-100px)} }
+  @keyframes bob    { 0%,100%{margin-top:0}  50%{margin-top:-12px} }
+  @keyframes wiggle { 0%,100%{rotate:0deg}  25%{rotate:-4deg} 75%{rotate:4deg} }
   .fish-inner { display:inline-block; position:relative; animation: bob 2s ease-in-out infinite, wiggle 0.55s ease-in-out infinite; }
   .fish-emoji { font-size:46px; line-height:1; display:block; filter:drop-shadow(0 3px 8px rgba(0,0,0,0.45)); }
   .fish-tag   { position:absolute; top:-20px; left:50%; transform:translateX(-50%); font-size:10px; white-space:nowrap; background:rgba(0,0,0,0.65); padding:2px 6px; border-radius:5px; color:#fff; font-weight:700; }
 
-  /* ── Tabs / UI (unchanged) ── */
   .tabs { display:flex; background:#051e3e; border-bottom:1px solid rgba(255,255,255,0.1); }
   .tab  { flex:1; padding:10px 4px; text-align:center; font-size:12px; font-weight:700; color:var(--text-muted); cursor:pointer; border-bottom:2px solid transparent; transition:all .2s; text-transform:uppercase; letter-spacing:.5px; }
   .tab.active { color:#64d8ff; border-bottom-color:#64d8ff; }
   .tab-icon { font-size:16px; display:block; margin-bottom:1px; }
   .section { padding:12px; display:none; }
   .section.active { display:block; }
+
   .fish-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
   .fish-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:10px 8px; text-align:center; cursor:pointer; transition:all .2s; position:relative; overflow:hidden; }
   .fish-card:hover { border-color:rgba(100,216,255,.4); transform:translateY(-2px); }
@@ -71,6 +60,7 @@
   .fish-stars { color:var(--coin-gold); font-size:10px; }
   .lock-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:24px; }
   .rare-badge { position:absolute; top:6px; left:6px; font-size:9px; background:rgba(245,197,24,.25); color:var(--coin-gold); padding:1px 5px; border-radius:6px; font-weight:700; }
+
   .breed-slots { display:grid; grid-template-columns:1fr 24px 1fr; gap:8px; align-items:center; margin-bottom:12px; }
   .breed-slot { background:var(--card-bg); border:2px dashed var(--card-border); border-radius:12px; padding:14px 8px; text-align:center; cursor:pointer; min-height:90px; display:flex; flex-direction:column; align-items:center; justify-content:center; transition:all .2s; }
   .breed-slot:hover { border-color:rgba(100,216,255,.5); }
@@ -81,6 +71,7 @@
   .breed-btn:disabled { opacity:.4; cursor:not-allowed; }
   .breed-result { background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:14px; text-align:center; margin-top:10px; }
   .breed-result.success { border-color:var(--coin-gold); background:rgba(245,197,24,.05); }
+
   .shop-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .shop-item { background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; }
   .shop-item-emoji { font-size:44px; }
@@ -88,6 +79,7 @@
   .shop-item-desc { font-size:11px; color:var(--text-muted); }
   .buy-btn { padding:6px 14px; border:none; border-radius:8px; font-family:'Fredoka One',cursive; font-size:13px; cursor:pointer; background:#e6a817; color:#1a0a00; transition:all .2s; }
   .buy-btn:hover { filter:brightness(1.1); }
+
   .mission-list { display:flex; flex-direction:column; gap:8px; }
   .mission-item { background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:12px 14px; display:flex; align-items:center; gap:12px; }
   .mission-icon { font-size:28px; flex-shrink:0; }
@@ -99,6 +91,7 @@
   .mission-reward { text-align:center; flex-shrink:0; }
   .mission-reward-val { font-family:'Fredoka One',cursive; font-size:14px; color:var(--coin-gold); }
   .claim-btn { padding:4px 10px; border:none; border-radius:6px; background:#1b5e20; color:white; font-weight:700; font-size:11px; cursor:pointer; margin-top:4px; }
+
   .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(60px); background:rgba(10,42,74,.95); border:1px solid rgba(100,216,255,.4); border-radius:20px; padding:10px 20px; font-weight:700; font-size:14px; color:#64d8ff; transition:transform .3s; z-index:999; white-space:nowrap; }
   .toast.show { transform:translateX(-50%) translateY(0); }
   .modal-overlay { position:absolute; inset:0; background:rgba(0,0,0,.75); z-index:100; display:none; align-items:flex-end; justify-content:center; }
@@ -122,6 +115,7 @@
       <div class="currency-item"><div class="gem-icon"></div><span id="gems-display">12</span></div>
     </div>
   </div>
+  <div class="boost-bar" id="boost-bar">🦐 2x Coins Active! <span id="boost-timer"></span></div>
 
   <div class="tank-container" id="tank">
     <div class="tank-surface"></div>
@@ -135,6 +129,7 @@
     <div class="seaweed" style="right:8%;height:80px;animation-delay:.7s"></div>
     <div class="seaweed" style="right:14%;height:50px;animation-delay:1.4s"></div>
     <div class="sand-floor"></div>
+    <div id="tank-decor-container"></div>
     <div id="tank-fish-container"></div>
   </div>
 
@@ -185,17 +180,18 @@
 <div class="toast" id="toast"></div>
 
 <script>
+// B Fish gets 🐟, Brave Fish gets 🐋 (swapped as requested)
 const FISH_DATA = [
   { id:'mean',   name:'Mean Fish',   emoji:'🐡', attitude:'Mean',   rarity:1, desc:'Grumpy and always scowling. Nobody sits near it.' },
   { id:'cute',   name:'Cute Fish',   emoji:'🐠', attitude:'Cute',   rarity:1, desc:'Adorably sweet. Has the most fans.' },
-  { id:'brave',  name:'Brave Fish',  emoji:'🐟', attitude:'Brave',  rarity:1, desc:'First to explore, last to retreat.' },
+  { id:'brave',  name:'Brave Fish',  emoji:'🐋', attitude:'Brave',  rarity:1, desc:'First to explore, last to retreat.' },
   { id:'shy',    name:'Shy Fish',    emoji:'🫧', attitude:'Shy',    rarity:2, desc:'Hides behind coral. Peeks out sometimes.' },
   { id:'sneaky', name:'Sneaky Fish', emoji:'🦈', attitude:'Sneaky', rarity:2, desc:'Always up to something suspicious.' },
   { id:'happy',  name:'Happy Fish',  emoji:'🐬', attitude:'Happy',  rarity:2, desc:'Constantly smiling. Annoying to some.' },
   { id:'nerdy',  name:'Nerdy Fish',  emoji:'🦭', attitude:'Nerdy',  rarity:3, desc:'Reads seaweed scrolls all day long.' },
   { id:'cool',   name:'Cool Fish',   emoji:'🐙', attitude:'Cool',   rarity:3, desc:'Too cool for the current.' },
   { id:'royal',  name:'Royal Fish',  emoji:'🦑', attitude:'Royal',  rarity:4, desc:'Demands to be treated like royalty.' },
-  { id:'bfish',  name:'B Fish',      emoji:'🐋', attitude:'B Fish', rarity:4, desc:'The rarest of them all. Nobody knows where it came from. Nobody asks.', rare:true },
+  { id:'bfish',  name:'B Fish',      emoji:'🐟', attitude:'B Fish', rarity:4, desc:'The rarest of them all. Nobody knows where it came from. Nobody asks.', rare:true },
 ];
 
 const BREED_RECIPES = [
@@ -207,12 +203,20 @@ const BREED_RECIPES = [
   { parents:['royal','sneaky'], result:'bfish', label:'✨✨ THE B FISH HAS APPEARED!! ✨✨' },
 ];
 
+// Decorations: emoji + label + tank position
+const DECOR_DATA = {
+  castle:  { emoji:'🏰', label:'Castle',  left:'45%' },
+  volcano: { emoji:'🌋', label:'Volcano', left:'30%' },
+  chest:   { emoji:'💰', label:'Chest',   left:'60%' },
+  starfish:{ emoji:'⭐', label:'Starfish',left:'75%' },
+};
+
 const SHOP_ITEMS = [
-  { id:'egg_basic', emoji:'🥚', name:'Mystery Egg',  desc:'Hatch a random common fish', cost:200, costType:'coins' },
-  { id:'egg_rare',  emoji:'🪩', name:'Rare Egg',     desc:'Higher chance of rare fish',  cost:5,   costType:'gems' },
-  { id:'food_boost',emoji:'🦐', name:'Shrimp Feed',  desc:'Earn 2x coins for 5 min',     cost:150, costType:'coins' },
-  { id:'decor',     emoji:'🏰', name:'Castle Decor', desc:'Pretty tank decoration',       cost:300, costType:'coins' },
-  { id:'gem_pack',  emoji:'💎', name:'Gem Pack',     desc:'Get 5 extra gems!',            cost:500, costType:'coins' },
+  { id:'egg_basic',  emoji:'🥚', name:'Mystery Egg',    desc:'Hatch a random common fish',     cost:200, costType:'coins' },
+  { id:'egg_rare',   emoji:'🪩', name:'Rare Egg',       desc:'Higher chance of rare fish',      cost:5,   costType:'gems'  },
+  { id:'food_boost', emoji:'🦐', name:'Shrimp Feed',    desc:'2x coins for 60 seconds!',        cost:150, costType:'coins' },
+  { id:'decor',      emoji:'🏰', name:'Castle Decor',   desc:'Adds a castle to your tank!',     cost:300, costType:'coins' },
+  { id:'gem_pack',   emoji:'💎', name:'Gem Pack',       desc:'Get 5 extra gems!',               cost:500, costType:'coins' },
 ];
 
 const MISSIONS = [
@@ -220,7 +224,7 @@ const MISSIONS = [
   { id:'m2', icon:'🥚', title:'First breeding',   desc:'Breed two fish together',     target:1,    key:'breedCount', reward:150 },
   { id:'m3', icon:'🛒', title:'Shopaholic',       desc:'Buy 2 items from the shop',   target:2,    key:'buyCount',   reward:100 },
   { id:'m4', icon:'💰', title:'Rich fish keeper', desc:'Accumulate 1000 coins',       target:1000, key:'maxCoins',   reward:3,  rewardType:'gems' },
-  { id:'m5', icon:'🐋', title:'Find the B Fish',  desc:'Unlock the legendary B Fish', target:1,    key:'bfishCount', reward:20, rewardType:'gems' },
+  { id:'m5', icon:'🐟', title:'Find the B Fish',  desc:'Unlock the legendary B Fish', target:1,    key:'bfishCount', reward:20, rewardType:'gems' },
 ];
 
 const SWIM_LANES = [45,90,135,185,235,285,335];
@@ -229,15 +233,36 @@ let state = {
   coins:850, gems:12,
   fish:{ mean:{level:1,xp:0}, cute:{level:1,xp:0}, brave:{level:1,xp:0} },
   breedSlotA:null, breedSlotB:null,
-  breedCount:0, buyCount:0, bfishCount:0, missions:{},
+  breedCount:0, buyCount:0, bfishCount:0,
+  missions:{},
+  decorations:[],   // list of decor IDs placed in tank
+  boostActive:false,
+  boostEnds:0,
 };
 
 function unlocked(){ return Object.keys(state.fish); }
+
 function updateCurrency(){
   document.getElementById('coins-display').textContent = Math.round(state.coins);
   document.getElementById('gems-display').textContent  = Math.round(state.gems);
 }
-setInterval(()=>{ state.coins += unlocked().length*3; updateCurrency(); }, 3000);
+
+// Coin ticker — respects 2x boost
+setInterval(()=>{
+  const mult = (state.boostActive && Date.now() < state.boostEnds) ? 2 : 1;
+  state.coins += unlocked().length * 3 * mult;
+  // update boost bar
+  if(state.boostActive){
+    const rem = Math.max(0, Math.ceil((state.boostEnds - Date.now())/1000));
+    if(rem <= 0){
+      state.boostActive = false;
+      document.getElementById('boost-bar').classList.remove('active');
+    } else {
+      document.getElementById('boost-timer').textContent = `(${rem}s left)`;
+    }
+  }
+  updateCurrency();
+}, 1000);
 
 function switchTab(tab){
   const tabs=['collection','breed','shop','missions'];
@@ -265,32 +290,38 @@ function renderFishGrid(){
 }
 
 function renderTank(){
-  const container=document.getElementById('tank-fish-container');
-  container.innerHTML='';
+  // Fish
+  const fc=document.getElementById('tank-fish-container');
+  fc.innerHTML='';
   unlocked().slice(0,7).forEach((id,i)=>{
     const f=FISH_DATA.find(x=>x.id===id);
     if(!f) return;
-    const ltr = i%2===0;   // even lanes go left→right, odd go right→left
-    const dur  = 10+i*2;
-    const delay= -(i*2.3);
-    const top  = SWIM_LANES[i%SWIM_LANES.length];
+    const ltr=i%2===0;
+    const dur=10+i*2, delay=-(i*2.3), top=SWIM_LANES[i%SWIM_LANES.length];
     const bobDelay=(i*0.4).toFixed(1);
-
     const div=document.createElement('div');
     div.className='tank-fish';
     div.style.cssText=`top:${top}px; animation:swim-${ltr?'ltr':'rtl'} ${dur}s ${delay}s linear infinite;`;
-
-    // KEY FIX:
-    // Emoji fish face LEFT by default.
-    // LTR (moving →): we need fish facing RIGHT → apply scaleX(-1) to the emoji span
-    // RTL (moving ←): fish already face left naturally → no flip
-    const flipStyle = ltr ? 'display:inline-block;transform:scaleX(-1)' : '';
-
+    // LTR fish face right → flip emoji. RTL fish face left naturally.
+    const flipStyle=ltr?'display:inline-block;transform:scaleX(-1)':'';
     div.innerHTML=`<div class="fish-inner" style="animation-delay:${bobDelay}s,${bobDelay}s">
       <span class="fish-emoji" style="${flipStyle}">${f.emoji}</span>
       <span class="fish-tag">${f.attitude}</span>
     </div>`;
-    container.appendChild(div);
+    fc.appendChild(div);
+  });
+
+  // Decorations
+  const dc=document.getElementById('tank-decor-container');
+  dc.innerHTML='';
+  state.decorations.forEach((decorId, i)=>{
+    const d=DECOR_DATA[decorId];
+    if(!d) return;
+    const el=document.createElement('div');
+    el.className='tank-decor';
+    el.style.cssText=`left:calc(${d.left} + ${i*8}px); font-size:34px;`;
+    el.textContent=d.emoji;
+    dc.appendChild(el);
   });
 }
 
@@ -371,13 +402,38 @@ function buyItem(id){
   const item=SHOP_ITEMS.find(x=>x.id===id);
   if(!item) return;
   const bal=item.costType==='gems'?state.gems:state.coins;
-  if(bal<item.cost){toast(`Not enough ${item.costType}!`);return;}
+  if(bal<item.cost){ toast(`Not enough ${item.costType}!`); return; }
   if(item.costType==='gems') state.gems-=item.cost; else state.coins-=item.cost;
   state.buyCount++;
-  if(id==='egg_basic'){ const locked=FISH_DATA.filter(f=>!state.fish[f.id]&&f.rarity<=2&&!f.rare); if(locked.length){const f=locked[Math.floor(Math.random()*locked.length)];state.fish[f.id]={level:1,xp:0};toast(`Hatched: ${f.name}!`);renderFishGrid();renderTank();}else toast('All common fish unlocked!'); }
-  else if(id==='egg_rare'){ const locked=FISH_DATA.filter(f=>!state.fish[f.id]&&f.rarity>=3&&!f.rare); if(locked.length){const f=locked[Math.floor(Math.random()*locked.length)];state.fish[f.id]={level:1,xp:0};toast(`Rare hatched: ${f.name}!`);renderFishGrid();renderTank();}else toast('All rare fish unlocked!'); }
-  else if(id==='gem_pack'){state.gems+=5;toast('Got 5 gems!');}
-  else toast(`${item.name} added!`);
+
+  if(id==='egg_basic'){
+    const locked=FISH_DATA.filter(f=>!state.fish[f.id]&&f.rarity<=2&&!f.rare);
+    if(locked.length){ const f=locked[Math.floor(Math.random()*locked.length)]; state.fish[f.id]={level:1,xp:0}; toast(`🥚 Hatched: ${f.name}!`); renderFishGrid(); renderTank(); }
+    else toast('All common fish unlocked!');
+  }
+  else if(id==='egg_rare'){
+    const locked=FISH_DATA.filter(f=>!state.fish[f.id]&&f.rarity>=3&&!f.rare);
+    if(locked.length){ const f=locked[Math.floor(Math.random()*locked.length)]; state.fish[f.id]={level:1,xp:0}; toast(`✨ Rare hatched: ${f.name}!`); renderFishGrid(); renderTank(); }
+    else toast('All rare fish unlocked!');
+  }
+  else if(id==='food_boost'){
+    // FIXED: actually activates 2x multiplier for 60 seconds
+    state.boostActive=true;
+    state.boostEnds=Date.now()+60000;
+    document.getElementById('boost-bar').classList.add('active');
+    toast('🦐 2x Coins active for 60 seconds!');
+  }
+  else if(id==='decor'){
+    // FIXED: actually adds castle to tank
+    state.decorations.push('castle');
+    renderTank();
+    toast('🏰 Castle added to your tank!');
+  }
+  else if(id==='gem_pack'){
+    state.gems+=5;
+    toast('💎 Got 5 gems!');
+  }
+
   updateCurrency(); renderMissions();
 }
 
@@ -400,7 +456,18 @@ function renderMissions(){
     const rIcon=m.rewardType==='gems'?'💎':'🪙';
     const div=document.createElement('div');
     div.className='mission-item';
-    div.innerHTML=`<div class="mission-icon">${m.icon}</div><div class="mission-info"><div class="mission-title">${m.title}${claimed?' ✅':''}</div><div class="mission-desc">${m.desc}</div><div class="mission-progress"><div class="mission-progress-bar" style="width:${pct}%"></div></div><div style="font-size:10px;color:var(--text-muted);margin-top:3px">${Math.min(Math.round(prog),m.target)}/${m.target}</div></div><div class="mission-reward"><div class="mission-reward-val">${rIcon} ${m.reward}</div>${done&&!claimed?`<button class="claim-btn" onclick="claimMission('${m.id}')">Claim!</button>`:''}${claimed?'<div style="font-size:10px;color:var(--text-muted)">Done!</div>':''}</div>`;
+    div.innerHTML=`<div class="mission-icon">${m.icon}</div>
+      <div class="mission-info">
+        <div class="mission-title">${m.title}${claimed?' ✅':''}</div>
+        <div class="mission-desc">${m.desc}</div>
+        <div class="mission-progress"><div class="mission-progress-bar" style="width:${pct}%"></div></div>
+        <div style="font-size:10px;color:var(--text-muted);margin-top:3px">${Math.min(Math.round(prog),m.target)}/${m.target}</div>
+      </div>
+      <div class="mission-reward">
+        <div class="mission-reward-val">${rIcon} ${m.reward}</div>
+        ${done&&!claimed?`<button class="claim-btn" onclick="claimMission('${m.id}')">Claim!</button>`:''}
+        ${claimed?'<div style="font-size:10px;color:var(--text-muted)">Done!</div>':''}
+      </div>`;
     list.appendChild(div);
   });
 }
@@ -410,7 +477,7 @@ function claimMission(id){
   if(!m||state.missions[id]) return;
   state.missions[id]=true;
   if(m.rewardType==='gems') state.gems+=m.reward; else state.coins+=m.reward;
-  toast(`Claimed: ${m.rewardType==='gems'?'💎':'🪙'} ${m.reward}!`);
+  toast(`🎉 Claimed: ${m.rewardType==='gems'?'💎':'🪙'} ${m.reward}!`);
   updateCurrency(); renderMissions();
 }
 
