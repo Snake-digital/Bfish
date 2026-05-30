@@ -3,102 +3,118 @@
   @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --ocean-deep: #0a2a4a; --ocean-mid: #0d3b6e; --ocean-light: #1565c0;
-    --bubble: rgba(255,255,255,0.15); --sand: #f4c674; --sand-dark: #e0a84e;
+    --ocean-deep: #0a2a4a; --sand-dark: #e0a84e;
     --coin-gold: #f5c518; --gem-blue: #00e5ff; --text-light: #e3f2fd; --text-muted: #90caf9;
     --card-bg: rgba(255,255,255,0.08); --card-border: rgba(255,255,255,0.15);
   }
-  body { font-family: 'Nunito', sans-serif; background: var(--ocean-deep); color: var(--text-light); min-height: 100vh; overflow-x: hidden; }
-  .game-wrap { max-width: 680px; margin: 0 auto; }
+  body { font-family: 'Nunito', sans-serif; background: var(--ocean-deep); color: var(--text-light); overflow-x: hidden; }
+  .game-wrap { max-width: 680px; margin: 0 auto; position: relative; }
   .header { background: #051e3e; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); }
   .logo { font-family: 'Fredoka One', cursive; font-size: 20px; color: #64d8ff; }
   .logo span { color: var(--coin-gold); }
   .currency { display: flex; gap: 12px; }
   .currency-item { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; }
-  .coin-icon { width: 18px; height: 18px; border-radius: 50%; background: var(--coin-gold); display: flex; align-items: center; justify-content: center; font-size: 10px; }
+  .coin-icon { width: 18px; height: 18px; border-radius: 50%; background: var(--coin-gold); border-radius: 50%; display:flex; align-items:center; justify-content:center; font-size:10px; }
   .gem-icon { width: 16px; height: 16px; background: var(--gem-blue); clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%); }
-  .tank-container { position: relative; height: 220px; background: #0d3b6e; overflow: hidden; border-bottom: 3px solid var(--sand-dark); }
-  .tank-surface { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: rgba(100,216,255,0.4); }
+
+  /* ── Tank ── */
+  .tank-container { position: relative; height: 420px; background: linear-gradient(180deg,#0d47a1 0%,#0d3b6e 60%,#0a2a4a 100%); overflow: hidden; border-bottom: 4px solid var(--sand-dark); }
+  .tank-surface { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: rgba(100,216,255,0.35); }
   .bubbles { position: absolute; inset: 0; pointer-events: none; }
-  .bubble { position: absolute; border-radius: 50%; background: var(--bubble); border: 1px solid rgba(255,255,255,0.2); animation: rise linear infinite; }
-  @keyframes rise { 0% { transform: translateY(0) scale(1); opacity: 0.6; } 100% { transform: translateY(-250px) scale(1.2); opacity: 0; } }
-  .sand-floor { position: absolute; bottom: 0; left: 0; right: 0; height: 28px; background: #e0a84e; }
-  .coral { position: absolute; bottom: 22px; font-size: 28px; animation: sway 3s ease-in-out infinite; }
-  @keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-  .seaweed { position: absolute; bottom: 22px; width: 10px; background: #2e7d32; border-radius: 5px 5px 0 0; animation: sway 2.5s ease-in-out infinite; transform-origin: bottom center; }
-  .tank-fish { position: absolute; cursor: pointer; }
-  .tank-fish:hover { filter: brightness(1.3); }
-  @keyframes swim { 0% { left: -80px; } 100% { left: 110%; } }
-  @keyframes swim-rev { 0% { right: -80px; } 100% { right: 110%; } }
-  .fish-body { position: relative; display: inline-block; }
-  .fish-emoji { font-size: 36px; line-height: 1; display: block; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4)); }
-  .fish-tag { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 10px; white-space: nowrap; background: rgba(0,0,0,0.6); padding: 1px 5px; border-radius: 4px; color: #fff; font-weight: 700; }
-  .tabs { display: flex; background: #051e3e; border-bottom: 1px solid rgba(255,255,255,0.1); }
-  .tab { flex: 1; padding: 10px 4px; text-align: center; font-size: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.5px; }
-  .tab.active { color: #64d8ff; border-bottom-color: #64d8ff; }
-  .tab-icon { font-size: 16px; display: block; margin-bottom: 1px; }
-  .section { padding: 12px; display: none; }
-  .section.active { display: block; }
-  .fish-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .fish-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 8px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; }
-  .fish-card:hover { border-color: rgba(100,216,255,0.4); transform: translateY(-2px); }
-  .fish-card.locked { opacity: 0.4; cursor: not-allowed; filter: grayscale(1); }
-  .fish-card.rare-card { border-color: rgba(245,197,24,0.5); background: rgba(245,197,24,0.05); }
-  .fish-emoji-big { font-size: 40px; display: block; margin-bottom: 4px; }
-  .fish-name { font-family: 'Fredoka One', cursive; font-size: 13px; color: #64d8ff; }
-  .fish-attitude { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
-  .fish-level { position: absolute; top: 6px; right: 6px; font-size: 10px; background: rgba(245,197,24,0.2); color: var(--coin-gold); padding: 1px 5px; border-radius: 6px; font-weight: 700; }
-  .fish-stars { color: var(--coin-gold); font-size: 10px; }
-  .lock-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; }
-  .rare-badge { position: absolute; top: 6px; left: 6px; font-size: 9px; background: rgba(245,197,24,0.25); color: var(--coin-gold); padding: 1px 5px; border-radius: 6px; font-weight: 700; letter-spacing: 0.5px; }
-  .breed-slots { display: grid; grid-template-columns: 1fr 24px 1fr; gap: 8px; align-items: center; margin-bottom: 12px; }
-  .breed-slot { background: var(--card-bg); border: 2px dashed var(--card-border); border-radius: 12px; padding: 14px 8px; text-align: center; cursor: pointer; min-height: 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 0.2s; }
-  .breed-slot:hover { border-color: rgba(100,216,255,0.5); }
-  .breed-slot.filled { border-style: solid; border-color: #64d8ff; background: rgba(100,216,255,0.08); }
-  .breed-plus { font-size: 24px; color: var(--text-muted); text-align: center; font-weight: 700; }
-  .breed-btn { width: 100%; padding: 12px; background: #0d47a1; border: none; border-radius: 12px; color: white; font-family: 'Fredoka One', cursive; font-size: 18px; cursor: pointer; transition: all 0.2s; }
-  .breed-btn:hover:not(:disabled) { filter: brightness(1.15); }
-  .breed-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .breed-result { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px; text-align: center; margin-top: 10px; }
-  .breed-result.success { border-color: var(--coin-gold); background: rgba(245,197,24,0.05); }
-  .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .shop-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
-  .shop-item-emoji { font-size: 44px; }
-  .shop-item-name { font-family: 'Fredoka One', cursive; font-size: 14px; color: var(--text-light); }
-  .shop-item-desc { font-size: 11px; color: var(--text-muted); }
-  .buy-btn { padding: 6px 14px; border: none; border-radius: 8px; font-family: 'Fredoka One', cursive; font-size: 13px; cursor: pointer; background: #e6a817; color: #1a0a00; transition: all 0.2s; display: flex; align-items: center; gap: 4px; }
-  .buy-btn:hover { filter: brightness(1.1); }
-  .buy-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .mission-list { display: flex; flex-direction: column; gap: 8px; }
-  .mission-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
-  .mission-icon { font-size: 28px; flex-shrink: 0; }
-  .mission-info { flex: 1; }
-  .mission-title { font-weight: 700; font-size: 13px; }
-  .mission-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-  .mission-progress { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-top: 6px; overflow: hidden; }
-  .mission-progress-bar { height: 100%; background: #0288d1; border-radius: 3px; transition: width 0.5s; }
-  .mission-reward { text-align: center; flex-shrink: 0; }
-  .mission-reward-val { font-family: 'Fredoka One', cursive; font-size: 14px; color: var(--coin-gold); }
-  .mission-reward-label { font-size: 10px; color: var(--text-muted); }
-  .claim-btn { padding: 4px 10px; border: none; border-radius: 6px; background: #1b5e20; color: white; font-weight: 700; font-size: 11px; cursor: pointer; margin-top: 4px; }
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(60px); background: rgba(10,42,74,0.95); border: 1px solid rgba(100,216,255,0.4); border-radius: 20px; padding: 10px 20px; font-weight: 700; font-size: 14px; color: #64d8ff; transition: transform 0.3s; z-index: 999; white-space: nowrap; }
-  .toast.show { transform: translateX(-50%) translateY(0); }
-  .modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; display: none; align-items: flex-end; justify-content: center; min-height: 600px; }
-  .modal-overlay.open { display: flex; }
-  .modal { background: #0a2a4a; border: 1px solid rgba(100,216,255,0.3); border-radius: 20px 20px 0 0; width: 100%; padding: 16px; max-height: 55vh; overflow-y: auto; }
-  .modal-title { font-family: 'Fredoka One', cursive; font-size: 18px; color: #64d8ff; margin-bottom: 12px; text-align: center; }
-  .modal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .modal-fish-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 8px; text-align: center; cursor: pointer; transition: all 0.2s; }
-  .modal-fish-card:hover { border-color: #64d8ff; }
-  .sec-title { font-family: 'Fredoka One', cursive; font-size: 16px; color: #64d8ff; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
-  .select-hint { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
-  @keyframes pop-in { 0% { transform: scale(0); opacity: 0; } 70% { transform: scale(1.2); } 100% { transform: scale(1); opacity: 1; } }
-  .pop-in { animation: pop-in 0.4s ease-out forwards; }
+  .bubble { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); animation: rise linear infinite; }
+  @keyframes rise { 0%{transform:translateY(0) scale(1);opacity:.5} 100%{transform:translateY(-460px) scale(1.3);opacity:0} }
+  .sand-floor { position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: #e0a84e; }
+  .sand-floor::before { content:''; position:absolute; top:-8px; left:0; right:0; height:16px; background:radial-gradient(ellipse 40px 10px,#f4c674 0%,transparent 70%) repeat-x; background-size:80px 16px; }
+  .coral { position:absolute; bottom:34px; font-size:36px; animation:sway 3s ease-in-out infinite; transform-origin:bottom center; }
+  @keyframes sway { 0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(4deg)} }
+  .seaweed { position:absolute; bottom:34px; width:12px; background:#2e7d32; border-radius:6px 6px 0 0; animation:sway 2.5s ease-in-out infinite; transform-origin:bottom center; }
+  .rock { position:absolute; bottom:34px; }
+
+  /* ── Fish swimming ──
+     Emoji fish naturally face LEFT (←).
+     LTR lane (moves left→right): fish must face RIGHT → flip with scaleX(-1) on the emoji
+     RTL lane (moves right→left): fish naturally face left already → no flip needed
+  */
+  .tank-fish { position: absolute; left: 0; width: 100%; }
+
+  @keyframes swim-ltr {
+    0%   { transform: translateX(-100px); }
+    100% { transform: translateX(800px);  }
+  }
+  @keyframes swim-rtl {
+    0%   { transform: translateX(800px);  }
+    100% { transform: translateX(-100px); }
+  }
+  @keyframes bob    { 0%,100%{margin-top:0}   50%{margin-top:-12px} }
+  @keyframes wiggle { 0%,100%{rotate:0deg}    25%{rotate:-4deg}     75%{rotate:4deg} }
+
+  .fish-inner { display:inline-block; position:relative; animation: bob 2s ease-in-out infinite, wiggle 0.55s ease-in-out infinite; }
+  .fish-emoji { font-size:46px; line-height:1; display:block; filter:drop-shadow(0 3px 8px rgba(0,0,0,0.45)); }
+  .fish-tag   { position:absolute; top:-20px; left:50%; transform:translateX(-50%); font-size:10px; white-space:nowrap; background:rgba(0,0,0,0.65); padding:2px 6px; border-radius:5px; color:#fff; font-weight:700; }
+
+  /* ── Tabs / UI (unchanged) ── */
+  .tabs { display:flex; background:#051e3e; border-bottom:1px solid rgba(255,255,255,0.1); }
+  .tab  { flex:1; padding:10px 4px; text-align:center; font-size:12px; font-weight:700; color:var(--text-muted); cursor:pointer; border-bottom:2px solid transparent; transition:all .2s; text-transform:uppercase; letter-spacing:.5px; }
+  .tab.active { color:#64d8ff; border-bottom-color:#64d8ff; }
+  .tab-icon { font-size:16px; display:block; margin-bottom:1px; }
+  .section { padding:12px; display:none; }
+  .section.active { display:block; }
+  .fish-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .fish-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:10px 8px; text-align:center; cursor:pointer; transition:all .2s; position:relative; overflow:hidden; }
+  .fish-card:hover { border-color:rgba(100,216,255,.4); transform:translateY(-2px); }
+  .fish-card.locked { opacity:.4; cursor:not-allowed; filter:grayscale(1); }
+  .fish-card.rare-card { border-color:rgba(245,197,24,.5); background:rgba(245,197,24,.05); }
+  .fish-emoji-big { font-size:40px; display:block; margin-bottom:4px; }
+  .fish-name { font-family:'Fredoka One',cursive; font-size:13px; color:#64d8ff; }
+  .fish-attitude { font-size:10px; color:var(--text-muted); margin-top:2px; }
+  .fish-level { position:absolute; top:6px; right:6px; font-size:10px; background:rgba(245,197,24,.2); color:var(--coin-gold); padding:1px 5px; border-radius:6px; font-weight:700; }
+  .fish-stars { color:var(--coin-gold); font-size:10px; }
+  .lock-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:24px; }
+  .rare-badge { position:absolute; top:6px; left:6px; font-size:9px; background:rgba(245,197,24,.25); color:var(--coin-gold); padding:1px 5px; border-radius:6px; font-weight:700; }
+  .breed-slots { display:grid; grid-template-columns:1fr 24px 1fr; gap:8px; align-items:center; margin-bottom:12px; }
+  .breed-slot { background:var(--card-bg); border:2px dashed var(--card-border); border-radius:12px; padding:14px 8px; text-align:center; cursor:pointer; min-height:90px; display:flex; flex-direction:column; align-items:center; justify-content:center; transition:all .2s; }
+  .breed-slot:hover { border-color:rgba(100,216,255,.5); }
+  .breed-slot.filled { border-style:solid; border-color:#64d8ff; background:rgba(100,216,255,.08); }
+  .breed-plus { font-size:24px; color:var(--text-muted); text-align:center; }
+  .breed-btn { width:100%; padding:12px; background:#0d47a1; border:none; border-radius:12px; color:white; font-family:'Fredoka One',cursive; font-size:18px; cursor:pointer; transition:all .2s; }
+  .breed-btn:hover:not(:disabled){ filter:brightness(1.15); }
+  .breed-btn:disabled { opacity:.4; cursor:not-allowed; }
+  .breed-result { background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:14px; text-align:center; margin-top:10px; }
+  .breed-result.success { border-color:var(--coin-gold); background:rgba(245,197,24,.05); }
+  .shop-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .shop-item { background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; }
+  .shop-item-emoji { font-size:44px; }
+  .shop-item-name { font-family:'Fredoka One',cursive; font-size:14px; color:var(--text-light); }
+  .shop-item-desc { font-size:11px; color:var(--text-muted); }
+  .buy-btn { padding:6px 14px; border:none; border-radius:8px; font-family:'Fredoka One',cursive; font-size:13px; cursor:pointer; background:#e6a817; color:#1a0a00; transition:all .2s; }
+  .buy-btn:hover { filter:brightness(1.1); }
+  .mission-list { display:flex; flex-direction:column; gap:8px; }
+  .mission-item { background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:12px 14px; display:flex; align-items:center; gap:12px; }
+  .mission-icon { font-size:28px; flex-shrink:0; }
+  .mission-info { flex:1; }
+  .mission-title { font-weight:700; font-size:13px; }
+  .mission-desc { font-size:11px; color:var(--text-muted); margin-top:2px; }
+  .mission-progress { height:6px; background:rgba(255,255,255,.1); border-radius:3px; margin-top:6px; overflow:hidden; }
+  .mission-progress-bar { height:100%; background:#0288d1; border-radius:3px; transition:width .5s; }
+  .mission-reward { text-align:center; flex-shrink:0; }
+  .mission-reward-val { font-family:'Fredoka One',cursive; font-size:14px; color:var(--coin-gold); }
+  .claim-btn { padding:4px 10px; border:none; border-radius:6px; background:#1b5e20; color:white; font-weight:700; font-size:11px; cursor:pointer; margin-top:4px; }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(60px); background:rgba(10,42,74,.95); border:1px solid rgba(100,216,255,.4); border-radius:20px; padding:10px 20px; font-weight:700; font-size:14px; color:#64d8ff; transition:transform .3s; z-index:999; white-space:nowrap; }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+  .modal-overlay { position:absolute; inset:0; background:rgba(0,0,0,.75); z-index:100; display:none; align-items:flex-end; justify-content:center; }
+  .modal-overlay.open { display:flex; }
+  .modal { background:#0a2a4a; border:1px solid rgba(100,216,255,.3); border-radius:20px 20px 0 0; width:100%; padding:16px; max-height:55vh; overflow-y:auto; }
+  .modal-title { font-family:'Fredoka One',cursive; font-size:18px; color:#64d8ff; margin-bottom:12px; text-align:center; }
+  .modal-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .modal-fish-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:10px; padding:8px; text-align:center; cursor:pointer; transition:all .2s; }
+  .modal-fish-card:hover { border-color:#64d8ff; }
+  .sec-title { font-family:'Fredoka One',cursive; font-size:16px; color:#64d8ff; margin-bottom:10px; }
+  .select-hint { font-size:11px; color:var(--text-muted); margin-bottom:8px; }
+  @keyframes pop-in { 0%{transform:scale(0);opacity:0} 70%{transform:scale(1.2)} 100%{transform:scale(1);opacity:1} }
+  .pop-in { animation:pop-in .4s ease-out forwards; }
 </style>
 
-<div class="game-wrap" style="position:relative">
-  <h2 style="position:absolute;left:-9999px">Fish with Attitude game</h2>
-
+<div class="game-wrap">
   <div class="header">
     <div class="logo">🐠 Fish with <span>Attitude</span></div>
     <div class="currency">
@@ -110,12 +126,14 @@
   <div class="tank-container" id="tank">
     <div class="tank-surface"></div>
     <div class="bubbles" id="bubbles"></div>
-    <div class="seaweed" style="left:8%;height:60px;animation-delay:0.2s"></div>
-    <div class="seaweed" style="left:15%;height:40px;animation-delay:0.8s"></div>
-    <div class="coral" style="left:25%">🪸</div>
-    <div class="coral" style="left:60%;animation-delay:1s">🪸</div>
-    <div class="seaweed" style="right:10%;height:55px;animation-delay:0.5s"></div>
-    <div class="seaweed" style="right:18%;height:35px;animation-delay:1.2s"></div>
+    <div class="seaweed" style="left:5%;height:90px;animation-delay:.2s"></div>
+    <div class="seaweed" style="left:10%;height:60px;animation-delay:.9s"></div>
+    <div class="coral" style="left:22%">🪸</div>
+    <div class="rock" style="left:38%;font-size:26px">🪨</div>
+    <div class="coral" style="left:55%;animation-delay:1.2s;font-size:44px">🪸</div>
+    <div class="coral" style="left:72%;animation-delay:.6s">🪸</div>
+    <div class="seaweed" style="right:8%;height:80px;animation-delay:.7s"></div>
+    <div class="seaweed" style="right:14%;height:50px;animation-delay:1.4s"></div>
     <div class="sand-floor"></div>
     <div id="tank-fish-container"></div>
   </div>
@@ -132,7 +150,6 @@
     <div class="select-hint" id="collect-hint">Tap a fish to see details</div>
     <div class="fish-grid" id="fish-grid"></div>
   </div>
-
   <div class="section" id="tab-breed">
     <div class="sec-title">🥚 Breeding Lab</div>
     <div class="breed-slots">
@@ -149,12 +166,10 @@
     <button class="breed-btn" id="breed-btn" onclick="breedFish()" disabled>🥚 Breed!</button>
     <div class="breed-result" id="breed-result" style="display:none"></div>
   </div>
-
   <div class="section" id="tab-shop">
     <div class="sec-title">🛒 Fish Market</div>
     <div class="shop-grid" id="shop-grid"></div>
   </div>
-
   <div class="section" id="tab-missions">
     <div class="sec-title">⭐ Missions</div>
     <div class="mission-list" id="mission-list"></div>
@@ -167,7 +182,6 @@
     </div>
   </div>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
@@ -185,237 +199,225 @@ const FISH_DATA = [
 ];
 
 const BREED_RECIPES = [
-  { parents:['mean','cute'],   result:'shy',   label:'Shy Fish born!' },
-  { parents:['brave','sneaky'],result:'cool',  label:'Cool Fish emerged!' },
-  { parents:['cute','happy'],  result:'nerdy', label:'Nerdy Fish hatched!' },
-  { parents:['mean','brave'],  result:'sneaky',label:'Sneaky Fish appeared!' },
-  { parents:['nerdy','cool'],  result:'royal', label:'A Royal Fish appeared!' },
-  { parents:['royal','sneaky'],result:'bfish', label:'✨✨ THE B FISH HAS APPEARED!! ✨✨' },
+  { parents:['mean','cute'],    result:'shy',   label:'Shy Fish born!' },
+  { parents:['brave','sneaky'], result:'cool',  label:'Cool Fish emerged!' },
+  { parents:['cute','happy'],   result:'nerdy', label:'Nerdy Fish hatched!' },
+  { parents:['mean','brave'],   result:'sneaky',label:'Sneaky Fish appeared!' },
+  { parents:['nerdy','cool'],   result:'royal', label:'A Royal Fish appeared!' },
+  { parents:['royal','sneaky'], result:'bfish', label:'✨✨ THE B FISH HAS APPEARED!! ✨✨' },
 ];
 
 const SHOP_ITEMS = [
-  { id:'egg_basic', emoji:'🥚', name:'Mystery Egg',   desc:'Hatch a random common fish', cost:200, costType:'coins' },
-  { id:'egg_rare',  emoji:'🪩', name:'Rare Egg',      desc:'Higher chance of rare fish',  cost:5,   costType:'gems' },
-  { id:'food_boost',emoji:'🦐', name:'Shrimp Feed',   desc:'Earn 2x coins for 5 min',     cost:150, costType:'coins' },
-  { id:'decor',     emoji:'🏰', name:'Castle Decor',  desc:'Pretty tank decoration',       cost:300, costType:'coins' },
-  { id:'gem_pack',  emoji:'💎', name:'Gem Pack',      desc:'Get 5 extra gems!',            cost:500, costType:'coins' },
+  { id:'egg_basic', emoji:'🥚', name:'Mystery Egg',  desc:'Hatch a random common fish', cost:200, costType:'coins' },
+  { id:'egg_rare',  emoji:'🪩', name:'Rare Egg',     desc:'Higher chance of rare fish',  cost:5,   costType:'gems' },
+  { id:'food_boost',emoji:'🦐', name:'Shrimp Feed',  desc:'Earn 2x coins for 5 min',     cost:150, costType:'coins' },
+  { id:'decor',     emoji:'🏰', name:'Castle Decor', desc:'Pretty tank decoration',       cost:300, costType:'coins' },
+  { id:'gem_pack',  emoji:'💎', name:'Gem Pack',     desc:'Get 5 extra gems!',            cost:500, costType:'coins' },
 ];
 
 const MISSIONS = [
-  { id:'m1', icon:'🐟', title:'Collect 3 fish',    desc:'Unlock 3 different fish',     target:3,    key:'fishCount',  reward:200 },
-  { id:'m2', icon:'🥚', title:'First breeding',    desc:'Breed two fish together',     target:1,    key:'breedCount', reward:150 },
-  { id:'m3', icon:'🛒', title:'Shopaholic',        desc:'Buy 2 items from the shop',   target:2,    key:'buyCount',   reward:100 },
-  { id:'m4', icon:'💰', title:'Rich fish keeper',  desc:'Accumulate 1000 coins',       target:1000, key:'maxCoins',   reward:3, rewardType:'gems' },
-  { id:'m5', icon:'🐋', title:'Find the B Fish',   desc:'Unlock the legendary B Fish', target:1,    key:'bfishCount', reward:20, rewardType:'gems' },
+  { id:'m1', icon:'🐟', title:'Collect 3 fish',   desc:'Unlock 3 different fish',     target:3,    key:'fishCount',  reward:200 },
+  { id:'m2', icon:'🥚', title:'First breeding',   desc:'Breed two fish together',     target:1,    key:'breedCount', reward:150 },
+  { id:'m3', icon:'🛒', title:'Shopaholic',       desc:'Buy 2 items from the shop',   target:2,    key:'buyCount',   reward:100 },
+  { id:'m4', icon:'💰', title:'Rich fish keeper', desc:'Accumulate 1000 coins',       target:1000, key:'maxCoins',   reward:3,  rewardType:'gems' },
+  { id:'m5', icon:'🐋', title:'Find the B Fish',  desc:'Unlock the legendary B Fish', target:1,    key:'bfishCount', reward:20, rewardType:'gems' },
 ];
+
+const SWIM_LANES = [45,90,135,185,235,285,335];
 
 let state = {
   coins:850, gems:12,
   fish:{ mean:{level:1,xp:0}, cute:{level:1,xp:0}, brave:{level:1,xp:0} },
   breedSlotA:null, breedSlotB:null,
-  breedCount:0, buyCount:0, bfishCount:0,
-  missions:{},
+  breedCount:0, buyCount:0, bfishCount:0, missions:{},
 };
 
-function unlocked() { return Object.keys(state.fish); }
-function updateCurrency() {
+function unlocked(){ return Object.keys(state.fish); }
+function updateCurrency(){
   document.getElementById('coins-display').textContent = Math.round(state.coins);
-  document.getElementById('gems-display').textContent = Math.round(state.gems);
+  document.getElementById('gems-display').textContent  = Math.round(state.gems);
 }
-setInterval(() => { state.coins += unlocked().length * 3; updateCurrency(); }, 3000);
+setInterval(()=>{ state.coins += unlocked().length*3; updateCurrency(); }, 3000);
 
-function switchTab(tab) {
-  const tabs = ['collection','breed','shop','missions'];
-  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', tabs[i]===tab));
-  document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id==='tab-'+tab));
+function switchTab(tab){
+  const tabs=['collection','breed','shop','missions'];
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',tabs[i]===tab));
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='tab-'+tab));
 }
 
-function renderFishGrid() {
-  const grid = document.getElementById('fish-grid');
-  grid.innerHTML = '';
-  FISH_DATA.forEach(f => {
-    const owned = !!state.fish[f.id];
-    const div = document.createElement('div');
-    div.className = 'fish-card' + (owned ? (f.rare ? ' rare-card' : '') : ' locked');
-    const stars = '★'.repeat(f.rarity) + '☆'.repeat(4-f.rarity);
-    div.innerHTML = `
-      ${f.rare && owned ? '<div class="rare-badge">★ RARE</div>' : ''}
+function renderFishGrid(){
+  const grid=document.getElementById('fish-grid');
+  grid.innerHTML='';
+  FISH_DATA.forEach(f=>{
+    const owned=!!state.fish[f.id];
+    const div=document.createElement('div');
+    div.className='fish-card'+(owned?(f.rare?' rare-card':''):' locked');
+    const stars='★'.repeat(f.rarity)+'☆'.repeat(4-f.rarity);
+    div.innerHTML=`${f.rare&&owned?'<div class="rare-badge">★ RARE</div>':''}
       <span class="fish-emoji-big">${f.emoji}</span>
       <div class="fish-name">${f.name}</div>
       <div class="fish-attitude">${f.attitude}</div>
       <div class="fish-stars" style="margin-top:3px">${stars}</div>
-      ${owned ? `<div class="fish-level">Lv${state.fish[f.id].level}</div>` : '<div class="lock-overlay">🔒</div>'}
-    `;
-    if (owned) div.onclick = () => {
-      document.getElementById('collect-hint').innerHTML = `<strong style="color:#64d8ff">${f.emoji} ${f.name}</strong> — "${f.desc}"`;
-    };
+      ${owned?`<div class="fish-level">Lv${state.fish[f.id].level}</div>`:'<div class="lock-overlay">🔒</div>'}`;
+    if(owned) div.onclick=()=>{ document.getElementById('collect-hint').innerHTML=`<strong style="color:#64d8ff">${f.emoji} ${f.name}</strong> — "${f.desc}"`; };
     grid.appendChild(div);
   });
 }
 
-function renderTank() {
-  const container = document.getElementById('tank-fish-container');
-  container.innerHTML = '';
-  unlocked().slice(0,6).forEach((id, i) => {
-    const f = FISH_DATA.find(x => x.id === id);
-    if (!f) return;
-    const div = document.createElement('div');
-    div.className = 'tank-fish';
-    const dur = 8 + i * 2.5;
-    const delay = -i * 1.8;
-    const top = 35 + (i % 3) * 48;
-    const rev = i % 2 === 1;
-    div.style.cssText = `top:${top}px; animation: ${rev?'swim-rev':'swim'} ${dur}s ${delay}s linear infinite;${rev?'right:-80px;':'left:-80px;'}`;
-    div.innerHTML = `<div class="fish-body"><span class="fish-emoji" style="${rev?'transform:scaleX(-1);display:block':''}">${f.emoji}</span><span class="fish-tag">${f.attitude}</span></div>`;
+function renderTank(){
+  const container=document.getElementById('tank-fish-container');
+  container.innerHTML='';
+  unlocked().slice(0,7).forEach((id,i)=>{
+    const f=FISH_DATA.find(x=>x.id===id);
+    if(!f) return;
+    const ltr = i%2===0;   // even lanes go left→right, odd go right→left
+    const dur  = 10+i*2;
+    const delay= -(i*2.3);
+    const top  = SWIM_LANES[i%SWIM_LANES.length];
+    const bobDelay=(i*0.4).toFixed(1);
+
+    const div=document.createElement('div');
+    div.className='tank-fish';
+    div.style.cssText=`top:${top}px; animation:swim-${ltr?'ltr':'rtl'} ${dur}s ${delay}s linear infinite;`;
+
+    // KEY FIX:
+    // Emoji fish face LEFT by default.
+    // LTR (moving →): we need fish facing RIGHT → apply scaleX(-1) to the emoji span
+    // RTL (moving ←): fish already face left naturally → no flip
+    const flipStyle = ltr ? 'display:inline-block;transform:scaleX(-1)' : '';
+
+    div.innerHTML=`<div class="fish-inner" style="animation-delay:${bobDelay}s,${bobDelay}s">
+      <span class="fish-emoji" style="${flipStyle}">${f.emoji}</span>
+      <span class="fish-tag">${f.attitude}</span>
+    </div>`;
     container.appendChild(div);
   });
 }
 
-function spawnBubbles() {
-  const c = document.getElementById('bubbles');
-  for (let i = 0; i < 8; i++) {
-    const b = document.createElement('div');
-    b.className = 'bubble';
-    const s = 4 + Math.random() * 8;
-    b.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*95}%;bottom:10px;animation-duration:${3+Math.random()*4}s;animation-delay:${Math.random()*5}s`;
+function spawnBubbles(){
+  const c=document.getElementById('bubbles');
+  for(let i=0;i<12;i++){
+    const b=document.createElement('div');
+    b.className='bubble';
+    const s=4+Math.random()*10;
+    b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*95}%;bottom:${Math.random()*40}px;animation-duration:${4+Math.random()*5}s;animation-delay:${Math.random()*7}s`;
     c.appendChild(b);
   }
 }
 
-let modalSlot = null;
-function openModal(slot) {
-  modalSlot = slot;
-  const grid = document.getElementById('modal-grid');
-  grid.innerHTML = '';
-  unlocked().forEach(id => {
-    const f = FISH_DATA.find(x => x.id === id);
-    const card = document.createElement('div');
-    card.className = 'modal-fish-card';
-    card.innerHTML = `<div style="font-size:36px">${f.emoji}</div><div style="font-size:12px;font-weight:700;color:#64d8ff">${f.name}</div>`;
-    card.onclick = () => selectBreedFish(slot, f);
+let modalSlot=null;
+function openModal(slot){
+  modalSlot=slot;
+  const grid=document.getElementById('modal-grid');
+  grid.innerHTML='';
+  unlocked().forEach(id=>{
+    const f=FISH_DATA.find(x=>x.id===id);
+    const card=document.createElement('div');
+    card.className='modal-fish-card';
+    card.innerHTML=`<div style="font-size:36px">${f.emoji}</div><div style="font-size:12px;font-weight:700;color:#64d8ff">${f.name}</div>`;
+    card.onclick=()=>selectBreedFish(slot,f);
     grid.appendChild(card);
   });
   document.getElementById('modal-overlay').classList.add('open');
 }
-function closeModal(e) {
-  if (e.target === document.getElementById('modal-overlay')) document.getElementById('modal-overlay').classList.remove('open');
-}
-function selectBreedFish(slot, f) {
+function closeModal(e){ if(e.target===document.getElementById('modal-overlay')) document.getElementById('modal-overlay').classList.remove('open'); }
+function selectBreedFish(slot,f){
   document.getElementById('modal-overlay').classList.remove('open');
-  if (slot==='a') {
-    state.breedSlotA = f;
-    document.getElementById('slot-a-emoji').textContent = f.emoji;
-    document.getElementById('slot-a-label').textContent = f.name;
-    document.getElementById('slot-a').classList.add('filled');
-  } else {
-    state.breedSlotB = f;
-    document.getElementById('slot-b-emoji').textContent = f.emoji;
-    document.getElementById('slot-b-label').textContent = f.name;
-    document.getElementById('slot-b').classList.add('filled');
-  }
-  document.getElementById('breed-btn').disabled = !(state.breedSlotA && state.breedSlotB);
+  if(slot==='a'){ state.breedSlotA=f; document.getElementById('slot-a-emoji').textContent=f.emoji; document.getElementById('slot-a-label').textContent=f.name; document.getElementById('slot-a').classList.add('filled'); }
+  else          { state.breedSlotB=f; document.getElementById('slot-b-emoji').textContent=f.emoji; document.getElementById('slot-b-label').textContent=f.name; document.getElementById('slot-b').classList.add('filled'); }
+  document.getElementById('breed-btn').disabled=!(state.breedSlotA&&state.breedSlotB);
 }
 
-function breedFish() {
-  if (!state.breedSlotA || !state.breedSlotB) return;
-  if (state.coins < 100) { toast('Not enough coins! (100 needed)'); return; }
-  state.coins -= 100;
-  state.breedCount++;
-  const a = state.breedSlotA.id, b = state.breedSlotB.id;
-  const recipe = BREED_RECIPES.find(r => (r.parents.includes(a) && r.parents.includes(b)));
-  const resultDiv = document.getElementById('breed-result');
-  resultDiv.style.display = 'block';
-  let resultFishId = recipe ? recipe.result : unlocked()[Math.floor(Math.random()*unlocked().length)];
-  let label = recipe ? recipe.label : 'A fish hatched!';
-  const rf = FISH_DATA.find(x => x.id === resultFishId);
-  const alreadyOwned = !!state.fish[resultFishId];
-  if (!alreadyOwned) {
-    state.fish[resultFishId] = { level:1, xp:0 };
-    if (resultFishId === 'bfish') state.bfishCount++;
-    resultDiv.className = 'breed-result success pop-in';
-    resultDiv.innerHTML = `<div style="font-size:52px;margin-bottom:6px">${rf.emoji}</div><div style="font-family:Fredoka One,cursive;font-size:18px;color:#f5c518">${label}</div><div style="font-size:12px;color:var(--text-muted);margin-top:4px">${rf.desc}</div><div style="margin-top:8px;font-size:12px;color:#64d8ff">Added to your collection!</div>`;
+function breedFish(){
+  if(!state.breedSlotA||!state.breedSlotB) return;
+  if(state.coins<100){ toast('Not enough coins! (100 needed)'); return; }
+  state.coins-=100; state.breedCount++;
+  const a=state.breedSlotA.id, b=state.breedSlotB.id;
+  const recipe=BREED_RECIPES.find(r=>r.parents.includes(a)&&r.parents.includes(b));
+  const resultDiv=document.getElementById('breed-result');
+  resultDiv.style.display='block';
+  let rid=recipe?recipe.result:unlocked()[Math.floor(Math.random()*unlocked().length)];
+  let label=recipe?recipe.label:'A fish hatched!';
+  const rf=FISH_DATA.find(x=>x.id===rid);
+  if(!state.fish[rid]){
+    state.fish[rid]={level:1,xp:0};
+    if(rid==='bfish') state.bfishCount++;
+    resultDiv.className='breed-result success pop-in';
+    resultDiv.innerHTML=`<div style="font-size:52px;margin-bottom:6px">${rf.emoji}</div><div style="font-family:Fredoka One,cursive;font-size:18px;color:#f5c518">${label}</div><div style="font-size:12px;color:var(--text-muted);margin-top:4px">${rf.desc}</div><div style="margin-top:8px;font-size:12px;color:#64d8ff">Added to your collection!</div>`;
     toast(`Discovered: ${rf.name}!`);
   } else {
-    state.fish[resultFishId].xp = (state.fish[resultFishId].xp||0) + 50;
-    if (state.fish[resultFishId].xp >= 100) { state.fish[resultFishId].level++; state.fish[resultFishId].xp=0; toast(`${rf.name} leveled up!`); }
-    resultDiv.className = 'breed-result';
-    resultDiv.innerHTML = `<div style="font-size:44px">${rf.emoji}</div><div style="font-family:Fredoka One,cursive;font-size:16px;color:#64d8ff">${label}</div><div style="font-size:12px;color:var(--text-muted);margin-top:4px">Already owned — gained XP!</div>`;
+    state.fish[rid].xp=(state.fish[rid].xp||0)+50;
+    if(state.fish[rid].xp>=100){state.fish[rid].level++;state.fish[rid].xp=0;toast(`${rf.name} leveled up!`);}
+    resultDiv.className='breed-result';
+    resultDiv.innerHTML=`<div style="font-size:44px">${rf.emoji}</div><div style="font-family:Fredoka One,cursive;font-size:16px;color:#64d8ff">${label}</div><div style="font-size:12px;color:var(--text-muted);margin-top:4px">Already owned — gained XP!</div>`;
   }
-  state.coins += 25;
+  state.coins+=25;
   updateCurrency(); renderFishGrid(); renderTank(); renderMissions();
 }
 
-function renderShop() {
-  const grid = document.getElementById('shop-grid');
-  grid.innerHTML = '';
-  SHOP_ITEMS.forEach(item => {
-    const div = document.createElement('div');
-    div.className = 'shop-item';
-    const icon = item.costType==='gems' ? '💎' : '🪙';
-    div.innerHTML = `<div class="shop-item-emoji">${item.emoji}</div><div class="shop-item-name">${item.name}</div><div class="shop-item-desc">${item.desc}</div><button class="buy-btn" onclick="buyItem('${item.id}')">${icon} ${item.cost}</button>`;
+function renderShop(){
+  const grid=document.getElementById('shop-grid');
+  grid.innerHTML='';
+  SHOP_ITEMS.forEach(item=>{
+    const div=document.createElement('div');
+    div.className='shop-item';
+    const icon=item.costType==='gems'?'💎':'🪙';
+    div.innerHTML=`<div class="shop-item-emoji">${item.emoji}</div><div class="shop-item-name">${item.name}</div><div class="shop-item-desc">${item.desc}</div><button class="buy-btn" onclick="buyItem('${item.id}')">${icon} ${item.cost}</button>`;
     grid.appendChild(div);
   });
 }
 
-function buyItem(id) {
-  const item = SHOP_ITEMS.find(x => x.id===id);
-  if (!item) return;
-  const bal = item.costType==='gems' ? state.gems : state.coins;
-  if (bal < item.cost) { toast(`Not enough ${item.costType}!`); return; }
-  if (item.costType==='gems') state.gems -= item.cost; else state.coins -= item.cost;
+function buyItem(id){
+  const item=SHOP_ITEMS.find(x=>x.id===id);
+  if(!item) return;
+  const bal=item.costType==='gems'?state.gems:state.coins;
+  if(bal<item.cost){toast(`Not enough ${item.costType}!`);return;}
+  if(item.costType==='gems') state.gems-=item.cost; else state.coins-=item.cost;
   state.buyCount++;
-  if (id==='egg_basic') {
-    const locked = FISH_DATA.filter(f => !state.fish[f.id] && f.rarity<=2 && !f.rare);
-    if (locked.length) { const f=locked[Math.floor(Math.random()*locked.length)]; state.fish[f.id]={level:1,xp:0}; toast(`Hatched: ${f.name}!`); renderFishGrid(); renderTank(); }
-    else toast('All common fish unlocked!');
-  } else if (id==='egg_rare') {
-    const locked = FISH_DATA.filter(f => !state.fish[f.id] && f.rarity>=3 && !f.rare);
-    if (locked.length) { const f=locked[Math.floor(Math.random()*locked.length)]; state.fish[f.id]={level:1,xp:0}; toast(`Rare hatched: ${f.name}!`); renderFishGrid(); renderTank(); }
-    else toast('All rare fish unlocked!');
-  } else if (id==='gem_pack') { state.gems+=5; toast('Got 5 gems!'); }
+  if(id==='egg_basic'){ const locked=FISH_DATA.filter(f=>!state.fish[f.id]&&f.rarity<=2&&!f.rare); if(locked.length){const f=locked[Math.floor(Math.random()*locked.length)];state.fish[f.id]={level:1,xp:0};toast(`Hatched: ${f.name}!`);renderFishGrid();renderTank();}else toast('All common fish unlocked!'); }
+  else if(id==='egg_rare'){ const locked=FISH_DATA.filter(f=>!state.fish[f.id]&&f.rarity>=3&&!f.rare); if(locked.length){const f=locked[Math.floor(Math.random()*locked.length)];state.fish[f.id]={level:1,xp:0};toast(`Rare hatched: ${f.name}!`);renderFishGrid();renderTank();}else toast('All rare fish unlocked!'); }
+  else if(id==='gem_pack'){state.gems+=5;toast('Got 5 gems!');}
   else toast(`${item.name} added!`);
   updateCurrency(); renderMissions();
 }
 
-function getMissionProgress(m) {
-  if (m.key==='fishCount') return unlocked().length;
-  if (m.key==='breedCount') return state.breedCount;
-  if (m.key==='buyCount') return state.buyCount;
-  if (m.key==='maxCoins') return state.coins;
-  if (m.key==='bfishCount') return state.bfishCount;
+function getMissionProgress(m){
+  if(m.key==='fishCount')  return unlocked().length;
+  if(m.key==='breedCount') return state.breedCount;
+  if(m.key==='buyCount')   return state.buyCount;
+  if(m.key==='maxCoins')   return state.coins;
+  if(m.key==='bfishCount') return state.bfishCount;
   return 0;
 }
 
-function renderMissions() {
-  const list = document.getElementById('mission-list');
-  list.innerHTML = '';
-  MISSIONS.forEach(m => {
-    const prog = getMissionProgress(m);
-    const pct = Math.min(100, (prog/m.target)*100);
-    const done = prog >= m.target;
-    const claimed = state.missions[m.id];
-    const rIcon = m.rewardType==='gems' ? '💎' : '🪙';
-    const div = document.createElement('div');
-    div.className = 'mission-item';
-    div.innerHTML = `<div class="mission-icon">${m.icon}</div><div class="mission-info"><div class="mission-title">${m.title}${claimed?' ✅':''}</div><div class="mission-desc">${m.desc}</div><div class="mission-progress"><div class="mission-progress-bar" style="width:${pct}%"></div></div><div style="font-size:10px;color:var(--text-muted);margin-top:3px">${Math.min(Math.round(prog),m.target)}/${m.target}</div></div><div class="mission-reward"><div class="mission-reward-val">${rIcon} ${m.reward}</div>${done&&!claimed?`<button class="claim-btn" onclick="claimMission('${m.id}')">Claim!</button>`:''}${claimed?'<div style="font-size:10px;color:var(--text-muted)">Done!</div>':''}</div>`;
+function renderMissions(){
+  const list=document.getElementById('mission-list');
+  list.innerHTML='';
+  MISSIONS.forEach(m=>{
+    const prog=getMissionProgress(m);
+    const pct=Math.min(100,(prog/m.target)*100);
+    const done=prog>=m.target, claimed=state.missions[m.id];
+    const rIcon=m.rewardType==='gems'?'💎':'🪙';
+    const div=document.createElement('div');
+    div.className='mission-item';
+    div.innerHTML=`<div class="mission-icon">${m.icon}</div><div class="mission-info"><div class="mission-title">${m.title}${claimed?' ✅':''}</div><div class="mission-desc">${m.desc}</div><div class="mission-progress"><div class="mission-progress-bar" style="width:${pct}%"></div></div><div style="font-size:10px;color:var(--text-muted);margin-top:3px">${Math.min(Math.round(prog),m.target)}/${m.target}</div></div><div class="mission-reward"><div class="mission-reward-val">${rIcon} ${m.reward}</div>${done&&!claimed?`<button class="claim-btn" onclick="claimMission('${m.id}')">Claim!</button>`:''}${claimed?'<div style="font-size:10px;color:var(--text-muted)">Done!</div>':''}</div>`;
     list.appendChild(div);
   });
 }
 
-function claimMission(id) {
-  const m = MISSIONS.find(x=>x.id===id);
-  if (!m||state.missions[id]) return;
-  state.missions[id] = true;
-  if (m.rewardType==='gems') state.gems+=m.reward; else state.coins+=m.reward;
+function claimMission(id){
+  const m=MISSIONS.find(x=>x.id===id);
+  if(!m||state.missions[id]) return;
+  state.missions[id]=true;
+  if(m.rewardType==='gems') state.gems+=m.reward; else state.coins+=m.reward;
   toast(`Claimed: ${m.rewardType==='gems'?'💎':'🪙'} ${m.reward}!`);
   updateCurrency(); renderMissions();
 }
 
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
 }
 
 renderFishGrid(); renderTank(); renderShop(); renderMissions(); spawnBubbles(); updateCurrency();
